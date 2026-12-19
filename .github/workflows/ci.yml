@@ -38,7 +38,7 @@ jobs:
           assert 'for PXT/microbit' in (root / 'README.md').read_text()
           bad = re.compile(r'/Users/|ghp_|github_pat_|AIza', re.I)
           for p in root.rglob('*'):
-              if p.is_file() and '.git' not in p.parts and p.suffix != '.png':
+              if p.is_file() and '.git' not in p.parts and '.github' not in p.parts and p.suffix != '.png':
                   assert not bad.search(p.read_text(errors='ignore')), f'Unexpected string in {p}'
           print('Metadata, localization, sizes, and privacy hygiene OK')
           PY
