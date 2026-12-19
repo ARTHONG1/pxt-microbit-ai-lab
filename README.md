@@ -1,8 +1,13 @@
 # micro:bit AI Lab (`pxt-microbit-ai-lab`)
 
+[![MakeCode V2 CI](https://github.com/ARTHONG1/pxt-microbit-ai-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ARTHONG1/pxt-microbit-ai-lab/actions/workflows/ci.yml)
+![Target: micro:bit V2](https://img.shields.io/badge/micro%3Abit-V2-6935CC)
+![Languages: EN / KO](https://img.shields.io/badge/MakeCode%20Blocks-EN%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-3bd8c6)
+![License: MIT](https://img.shields.io/badge/license-MIT-a3e635)
+
 **All-in-one AI extension for BBC micro:bit V2** — On-board sensor machine learning, real-time 21-point hand tracking, zero-download Web Audio FFT sound AI, Teachable Machine & instant local image AI, plus universal AI utility blocks in one MakeCode extension with full **English & Korean (`한국어`)** support.
 
-[🌐 Project Page (GitHub Pages)](https://arthong1.github.io/pxt-microbit-ai-lab/) · [🎹 Live Companion Web App (BEAT BAND AI)](https://beat-band-ai.pages.dev/#training) · [🔒 Security & Privacy](SECURITY.md)
+[🌐 Project Page & 5 Classroom Recipes](https://arthong1.github.io/pxt-microbit-ai-lab/) · [🎹 Live Companion Web App (BEAT BAND AI)](https://beat-band-ai.pages.dev/#training) · [🔒 Security & Privacy](SECURITY.md)
 
 ---
 

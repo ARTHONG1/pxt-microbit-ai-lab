@@ -120,6 +120,7 @@
       <div class="brand"><span class="logo">AI</span><span>micro:bit AI Lab</span></div>
       <nav class="links" aria-label="Primary">
         <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#recipes" data-i18n="navRecipes">5 Recipes</a>
         <a href="#install" data-i18n="navInstall">Install</a>
         <a href="#protocol" data-i18n="navProtocol">Protocol</a>
         <a href="#creator" data-i18n="navCreator">Creator</a>
@@ -201,6 +202,37 @@
       </div>
     </section>
 
+    <section id="recipes">
+      <h2 data-i18n="recTitle">5 Ready-to-Teach Classroom Project Recipes</h2>
+      <p class="sublead" data-i18n="recSub">Each recipe fits a 40-minute lesson — no installation required, works on student Chromebooks with virtual board or real micro:bit V2.</p>
+      <div class="grid2">
+        <article class="card">
+          <h3><span data-i18n="r1Title">1. Air Piano (5 Gestures → 5 Notes)</span> <span class="tag amber">Hand AI</span></h3>
+          <p data-i18n="r1Desc">Play Do–Mi–Sol–High Do–High Mi in mid-air using 21-point hand tracking, then customize notes &amp; LED icons.</p>
+          <p style="margin-top:8px"><code>on hand gesture [open palm] → play High C + Heart</code></p>
+        </article>
+        <article class="card">
+          <h3><span data-i18n="r2Title">2. Clap Smart Nightlight</span> <span class="tag lime">0 KB Sound AI</span></h3>
+          <p data-i18n="r2Desc">Calibrate classroom background noise in 2 seconds and toggle an LED lamp with a single clap — zero downloads.</p>
+          <p style="margin-top:8px"><code>on sound AI [clap] → toggle LED lamp</code></p>
+        </article>
+        <article class="card">
+          <h3><span data-i18n="r3Title">3. Index Finger Laser &amp; Theremin</span> <span class="tag amber">H1 + H2</span></h3>
+          <p data-i18n="r3Desc">Plot the fingertip directly onto the 5×5 LED grid or map thumb–index spread (0–100) to musical pitch with smoothValue.</p>
+          <p style="margin-top:8px"><code>led.plot(indexColumn(), indexRow())</code></p>
+        </article>
+        <article class="card">
+          <h3><span data-i18n="r4Title">4. On-Board Anomaly Guard</span> <span class="tag lime">V2 Standalone</span></h3>
+          <p data-i18n="r4Desc">Teach normal desk light &amp; dark states with A/B buttons directly on micro:bit — trigger an alert when an unusual reading appears.</p>
+          <p style="margin-top:8px"><code>if isSensorAnomaly(40) → show Surprised</code></p>
+        </article>
+        <article class="card" style="grid-column:1/-1">
+          <h3><span data-i18n="r5Title">5. 10-Second Classroom Object Sorter (0 KB Local or Teachable Machine)</span> <span class="tag">Image AI</span></h3>
+          <p data-i18n="r5Desc">Train 2–6 classroom objects (pencil, eraser, empty desk) directly inside the browser with 0 KB uploads, or paste any Teachable Machine model URL. Save &amp; resume student progress with a single <code>.beat-ai.json</code> file.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="install">
       <h2 data-i18n="instTitle">Install in Official MakeCode in 3 Steps</h2>
       <p class="sublead" data-i18n="instSub">Works on makecode.microbit.org with any micro:bit V2.</p>
@@ -262,8 +294,8 @@
   <script>
     const copy = {
       en: {
-        navFeatures: 'Features', navInstall: 'Install', navProtocol: 'Protocol', navCreator: 'Creator',
-        badge: 'Open-Source MakeCode Extension · v2.0.0 · EN / 한국어',
+        navFeatures: 'Features', navRecipes: '5 Recipes', navInstall: 'Install', navProtocol: 'Protocol', navCreator: 'Creator',
+        badge: 'Open-Source MakeCode Extension · v2.1.0 · CI Verified · EN / 한국어',
         heroTitle: 'Real AI on micro:bit V2 — Made for Every Classroom',
         heroLead: 'One MakeCode extension uniting on-board sensor ML, 21-point hand tracking, zero-download sound AI, and image AI — paired 1:1 with a privacy-first browser AI hub built for school laptops.',
         ctaApp: 'Launch Companion Web App ↗', ctaInstall: 'Add to MakeCode',
@@ -280,6 +312,13 @@
         f4a: 'Runs offline with zero external model download', f4b: 'Built-in presets + custom 18D spectral KNN training', f4c: 'Universal map & smooth blocks for servos, LEDs, and tones',
         f3Title: 'Image & Teachable Machine', f3Desc: 'Train instant 0 KB local object classes in the browser OR paste any standard 224×224 Teachable Machine model.',
         f3a: 'Supports 2–12 classes plus explicit unsure (0) handling', f3b: 'Confidence threshold & N-frame stability blocks', f3c: 'Works in both MakeCode simulator and real USB V2',
+        recTitle: '5 Ready-to-Teach Classroom Project Recipes',
+        recSub: 'Each recipe fits a 40-minute lesson — no installation required, works on student Chromebooks with virtual board or real micro:bit V2.',
+        r1Title: '1. Air Piano (5 Gestures → 5 Notes)', r1Desc: 'Play Do–Mi–Sol–High Do–High Mi in mid-air using 21-point hand tracking, then customize notes & LED icons.',
+        r2Title: '2. Clap Smart Nightlight', r2Desc: 'Calibrate classroom background noise in 2 seconds and toggle an LED lamp with a single clap — zero downloads.',
+        r3Title: '3. Index Finger Laser & Theremin', r3Desc: 'Plot the fingertip directly onto the 5×5 LED grid or map thumb–index spread (0–100) to musical pitch with smoothValue.',
+        r4Title: '4. On-Board Anomaly Guard', r4Desc: 'Teach normal desk light & dark states with A/B buttons directly on micro:bit — trigger an alert when an unusual reading appears.',
+        r5Title: '5. 10-Second Classroom Object Sorter (0 KB Local or Teachable Machine)', r5Desc: 'Train 2–6 classroom objects directly inside the browser with 0 KB uploads, or paste any Teachable Machine model URL. Save & resume progress with one .beat-ai.json file.',
         instTitle: 'Install in Official MakeCode in 3 Steps', instSub: 'Works on makecode.microbit.org with any micro:bit V2.',
         step1: 'Open makecode.microbit.org → create a new project → click Extensions.',
         step2: 'Copy and paste the GitHub repository URL below into the search box and press Enter.',
@@ -295,8 +334,8 @@
         footNote: '100% browser-side ML · Built for BBC micro:bit V2 & Microsoft MakeCode'
       },
       ko: {
-        navFeatures: '핵심 기능', navInstall: '설치 방법', navProtocol: '보안·프로토콜', navCreator: '만든 사람',
-        badge: '오픈소스 MakeCode 공식 규격 확장 · v2.0.0 · 영/한 지원',
+        navFeatures: '핵심 기능', navRecipes: '수업 레시피 5선', navInstall: '설치 방법', navProtocol: '보안·프로토콜', navCreator: '만든 사람',
+        badge: '오픈소스 MakeCode 공식 규격 확장 · v2.1.0 · CI 자동검증 · 영/한 지원',
         heroTitle: '전 세계 교실을 위한 micro:bit V2 올인원 인공지능 확장',
         heroLead: '보드 단독 센서 머신러닝, 21점 손동작 추적, 0KB 실시간 소리 AI, 이미지 AI와 범용 유틸리티를 하나의 MakeCode 확장에 담고 학생용 노트북에 최적화했습니다.',
         ctaApp: '연동 웹앱 바로 체험하기 ↗', ctaInstall: 'MakeCode에 설치하기',
@@ -313,6 +352,13 @@
         f4a: '느린 학교 와이파이·오프라인에서도 즉시 실행', f4b: '기본 3종 소리 + 18차원 주파수 지문 직접 학습', f4c: '서보·LED·음높이용 범위 변환 및 떨림 방지 블록 포함',
         f3Title: '이미지 · 티처블 머신 AI', f3Desc: '브라우저 내장 0KB 즉시 물건 학습과 표준 224×224 티처블 머신 이미지 모델 연결을 모두 지원합니다.',
         f3a: '2~12개 분류 및 헷갈림(0번) 명시적 처리', f3b: '최고 점수 기준 이상 조건 · N번 연속 확인 블록', f3c: 'MakeCode 가상 보드와 실물 USB V2 모두 지원',
+        recTitle: '바로 수업에 쓰는 대표 프로젝트 레시피 5선',
+        recSub: '각 레시피는 40분 초·중등 수업에 맞춰 설계했으며, 설치 없이 학생용 크롬북에서 가상 보드·실물 V2 모두 작동합니다.',
+        r1Title: '1. 허공 피아노 (5동작 → 5음계 연주)', r1Desc: '21점 손 추적으로 도·미·솔·높은 도·높은 미를 허공에서 연주하고 나만의 음과 LED 아이콘으로 꾸밉니다.',
+        r2Title: '2. 박수 스마트 야간등', r2Desc: '교실 배경 소음을 2초 만에 자동 측정한 뒤 박수 한 번으로 LED 야간등을 켜고 끕니다(다운로드 0KB).',
+        r3Title: '3. 검지 레이저 & 테레민 악기', r3Desc: '검지 끝을 5×5 LED 점으로 실시간 추적하거나, 엄지–검지 벌림 거리(0~100)를 음높이로 변환해 연주합니다.',
+        r4Title: '4. 보드 단독 이상치 경보기', r4Desc: '컴퓨터 없이 A/B 버튼으로 평소 밝기·어둠을 가르치고, 배운 적 없는 이상한 값이 오면 경보를 울립니다.',
+        r5Title: '5. 10초 교실 물건 분류기 (0KB 내장 학습 / 티처블 머신)', r5Desc: '연필·지우개·빈 책상 등 2~6개 물건을 업로드 없이 브라우저에서 즉시 학습하거나 티처블 머신 모델을 연결합니다. .beat-ai.json 파일로 다음 시간 이어하기까지 지원합니다.',
         instTitle: '공식 MakeCode에 3단계로 설치하기', instSub: 'makecode.microbit.org에서 micro:bit V2와 함께 바로 쓸 수 있습니다.',
         step1: 'makecode.microbit.org에서 새 프로젝트를 열고 [확장(Extensions)]을 클릭합니다.',
         step2: '아래 GitHub 저장소 주소를 복사해 검색창에 붙여넣고 Enter를 누릅니다.',

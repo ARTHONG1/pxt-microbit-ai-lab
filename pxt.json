@@ -1,6 +1,6 @@
 {
   "name": "microbit-ai-lab",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "All-in-one AI extension for micro:bit V2: on-board sensor ML, 21-point hand tracking, real-time sound AI, and Teachable Machine image AI.",
   "license": "MIT",
   "dependencies": {

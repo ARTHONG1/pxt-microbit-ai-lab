@@ -1,0 +1,120 @@
+name: MakeCode V2 CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate package metadata, localization, sizes, and privacy hygiene
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          root = pathlib.Path('.')
+          cfg = json.loads((root / 'pxt.json').read_text())
+          for f in cfg['files'] + cfg['testFiles']:
+              p = root / f
+              assert p.exists(), f'Missing {f}'
+              assert p.stat().st_size < 60000, f'Exceeds MakeCode 64KB limit: {f}'
+              if f.endswith('.json'):
+                  json.loads(p.read_text())
+          assert (root / 'icon.png').stat().st_size < 100000, 'icon.png > 100KB'
+          assert 'for PXT/microbit' in (root / 'README.md').read_text()
+          bad = re.compile(r'/Users/|ghp_|github_pat_|AIza', re.I)
+          for p in root.rglob('*'):
+              if p.is_file() and '.git' not in p.parts and p.suffix != '.png':
+                  assert not bad.search(p.read_text(errors='ignore')), f'Unexpected string in {p}'
+          print('Metadata, localization, sizes, and privacy hygiene OK')
+          PY
+
+      - name: Compile micro:bit V2 HEX, decompile Blocks XML, and run unit tests
+        run: |
+          mkdir -p /tmp/pxt-ci
+          npm install --prefix /tmp/pxt-ci --ignore-scripts --no-audit --no-fund pxt-microbit@9.1.3 pxt-core@13.3.3 typescript@5.9.3
+          NODE_PATH=/tmp/pxt-ci/node_modules node - <<'JS'
+          const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), assert = require('node:assert/strict')
+          const base = require.resolve('pxt-microbit/built/target.json'), target = require(base)
+          require('pxt-core/built/pxt.js'); pxt.setAppTarget(target)
+          const read = p => fs.readFileSync(p, 'utf8')
+
+          ;(async () => {
+            const cfg = JSON.parse(read('pxt.json'))
+            const files = {}
+            for (const f of ['pxt.json', ...cfg.files]) files[`pxt_modules/${cfg.name}/${f}`] = read(f)
+            files['pxt.json'] = JSON.stringify({
+              name: 'ci-consumer',
+              dependencies: { core: '*', radio: '*', microphone: '*', [cfg.name]: 'file:../' + cfg.name },
+              files: ['main.ts']
+            })
+            files['main.ts'] = read('test.ts')
+
+            const host = new pxt.SimpleHost(files)
+            host.getHexInfoAsync = async info => ({
+              hex: read(path.join(path.dirname(base), 'hexcache', info.sha + '.hex')).trim().split(/\r?\n/)
+            })
+            const project = new pxt.MainPackage(host)
+            await project.loadAsync()
+            const opt = project.getTargetOptions()
+            for (const native of [false, true]) {
+              opt.isNative = native
+              const opts = await project.getCompileOptionsAsync(opt)
+              opts.ast = !native
+              const res = pxtc.compile(opts)
+              if (!res.success || res.diagnostics.length) throw Error(JSON.stringify(res.diagnostics).slice(0, 1400))
+              if (!native) {
+                const d = pxtc.decompile(res.ast, opts, 'main.ts', true)
+                const xml = d.outfiles['main.blocks']
+                assert(d.success && xml && !xml.includes('typescript_'), 'Blocks decompile failed')
+              } else {
+                const hex = res.outfiles['mbcodal-binary.hex']
+                assert(hex && hex.length > 500000, 'V2 HEX too small')
+                console.log('Compiled V2 HEX:', hex.length, 'bytes')
+              }
+            }
+
+            // Runtime unit tests for all 4 engines + utilities
+            const combined = ['ai.ts', 'sensor.ts', 'hand.ts', 'vision.ts', 'sound.ts'].map(read).join('\n')
+            const handlers = {}, hits = []
+            let serialLine = '', serialCb = null, nowMs = 100
+            const api = vm.runInNewContext(require('typescript').transpile(combined) + ';aiLab', {
+              Math: { idiv: (a, b) => Math.floor(a / b), round: Math.round, floor: Math.floor, max: Math.max, min: Math.min, abs: Math.abs, sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos },
+              BaudRate: { BaudRate115200: 115200 },
+              Dimension: { X: 0, Y: 1, Z: 2, Strength: 3 },
+              control: { eventValue: () => 0, onEvent: (i, v, f) => { handlers[i + ':' + v] = f }, raiseEvent: (i, v) => handlers[i + ':' + v]?.() },
+              serial: { redirectToUSB() {}, setBaudRate() {}, onDataReceived(d, f) { serialCb = f }, readUntil() { return serialLine } },
+              basic: { pause() {} },
+              input: { runningTime: () => nowMs, lightLevel: () => 100, soundLevel: () => 50, temperature: () => 22, compassHeading: () => 90, magneticForce: () => 40, acceleration: () => 0 }
+            })
+            api.teachNumber(20, 1); api.teachNumber(220, 2)
+            api.classifyNumber(25); assert.equal(api.sensorResult(), 1); assert.equal(api.isSensorAnomaly(40), false)
+            api.classifyNumber(2000); assert.equal(api.isSensorAnomaly(40), true)
+            api.onHandGesture(3, () => hits.push('H1')); api.onCustomHandClass(2, () => hits.push('H2'))
+            api.onImageClass(1, () => hits.push('V1')); api.onSoundType(1, () => hits.push('A1'))
+            serialLine = 'H1:' + (2 + 6 + 64 * (10 + 21 * 4)); serialCb()
+            serialLine = 'H2:' + (1 + 2 + 7 * (16 + 21 * 12)); serialCb()
+            serialLine = 'V1:' + (1 + 1 * 101 + 91); serialCb()
+            serialLine = 'A1:' + (1 + 1 * 101 + 84); serialCb()
+            assert.deepEqual(hits, ['H1', 'H2', 'V1', 'A1'])
+            assert.equal(api.scalePercent(50, 0, 180), 90)
+            assert.equal(api.smoothValue(0, 100, 5), 50)
+            assert.equal(api.isBridgeActive(), true)
+            nowMs = 4000; assert.equal(api.isBridgeActive(), false)
+            console.log('All runtime unit tests passed')
+          })().catch(err => { console.error(err); process.exit(1) })
+          JS
