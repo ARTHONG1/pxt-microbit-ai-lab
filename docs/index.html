@@ -76,7 +76,7 @@
     section{padding:36px 0}
     h2{margin:0 0 10px;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em}
     .sublead{color:var(--muted);margin:0 0 22px}
-    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
     .card h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
@@ -181,6 +181,15 @@
           </ul>
         </article>
         <article class="card">
+          <h3><span data-i18n="f4Title">Real-Time Sound AI</span> <span class="tag lime">A1 · 0 KB</span></h3>
+          <p data-i18n="f4Desc">Zero-download Web Audio FFT engine built for school Chromebooks — detects claps, whistles, voice, or 2–6 custom sounds.</p>
+          <ul>
+            <li data-i18n="f4a">Runs offline with zero external model download</li>
+            <li data-i18n="f4b">Built-in presets + custom 18D spectral KNN training</li>
+            <li data-i18n="f4c">Universal map &amp; smooth blocks for servos, LEDs, and tones</li>
+          </ul>
+        </article>
+        <article class="card">
           <h3><span data-i18n="f3Title">Image &amp; Teachable Machine</span> <span class="tag">V1</span></h3>
           <p data-i18n="f3Desc">Bring any standard 224×224 Google Teachable Machine image model straight into micro:bit blocks.</p>
           <ul>
@@ -224,6 +233,7 @@
           <tr><td><code>V1:&lt;n&gt;</code></td><td>32011</td><td>1 – 1313</td><td data-i18n="pV1">Image class (0–12) &amp; top score (0–100)</td></tr>
           <tr><td><code>H1:&lt;n&gt;</code></td><td>32111</td><td>1 – 28225</td><td data-i18n="pH1">5-finger bitmask, pinch flag, quantized index fingertip (x, y)</td></tr>
           <tr><td><code>H2:&lt;n&gt;</code></td><td>32115</td><td>1 – 3087</td><td data-i18n="pH2">Custom trained hand class (0–6), thumb–index spread, hand closeness</td></tr>
+          <tr><td><code>A1:&lt;n&gt;</code></td><td>32211</td><td>1 – 1313</td><td data-i18n="pA1">Sound class (0 = quiet, 1–12 = clap/whistle/voice/custom) &amp; score (0–100)</td></tr>
         </tbody>
       </table>
     </section>
@@ -253,20 +263,22 @@
     const copy = {
       en: {
         navFeatures: 'Features', navInstall: 'Install', navProtocol: 'Protocol', navCreator: 'Creator',
-        badge: 'Open-Source MakeCode Extension · v1.0.0 · EN / 한국어',
+        badge: 'Open-Source MakeCode Extension · v2.0.0 · EN / 한국어',
         heroTitle: 'Real AI on micro:bit V2 — Made for Every Classroom',
-        heroLead: 'One MakeCode extension uniting on-board sensor machine learning, 21-point real-time hand tracking, and Teachable Machine image models — paired 1:1 with a privacy-first browser AI hub.',
+        heroLead: 'One MakeCode extension uniting on-board sensor ML, 21-point hand tracking, zero-download sound AI, and image AI — paired 1:1 with a privacy-first browser AI hub built for school laptops.',
         ctaApp: 'Launch Companion Web App ↗', ctaInstall: 'Add to MakeCode',
         blk1: '💡 on hand gesture [open palm ▾]', blk2: 'play tone [High C] for [125 ms] in background',
         blk3: '💡 record 1s [light ▾] example for class (1)', blk4: '💡 on image AI class (1)',
         val1: 'thumb–index spread (0–100)', val2: 'index LED x (0–4)', val3: 'input is unusual (anomaly)?',
-        featTitle: 'Three Real AI Engines, One Unified Toolbox',
-        featSub: 'Automatically adapts to English or Korean in Microsoft MakeCode, with zero external cloud uploads.',
+        featTitle: 'Four Real AI Engines + Universal Utilities, One Toolbox',
+        featSub: 'Automatically adapts to English or Korean in Microsoft MakeCode, optimized for low-spec school laptops with zero cloud uploads.',
         f1Title: 'On-Board Sensor AI', f1Desc: 'Train and run real k-NN machine learning right inside the micro:bit with zero computer connection.',
         f1a: '7 sensors: Light, Sound, Tilt, Motion, Temp, Compass, Magnet', f1b: 'Record up to 6 classes with A/B buttons or numbers', f1c: 'Similarity score, streak filter, and anomaly detection',
         f2Title: '21-Point Hand AI', f2Desc: 'Track wrist & finger landmarks in real time via MediaPipe in the browser — build air instruments and gesture controllers.',
         f2a: 'Built-in gestures + custom trained hand classes (1–6)', f2b: 'Individual finger booleans & extended finger count', f2c: 'Index X/Y, LED (0–4), thumb–index spread & hand closeness',
-        f3Title: 'Image & Teachable Machine', f3Desc: 'Bring any standard 224×224 Google Teachable Machine image model straight into micro:bit blocks.',
+        f4Title: 'Real-Time Sound AI', f4Desc: 'Zero-download Web Audio FFT engine built for school Chromebooks — detects claps, whistles, voice, or 2–6 custom sounds.',
+        f4a: 'Runs offline with zero external model download', f4b: 'Built-in presets + custom 18D spectral KNN training', f4c: 'Universal map & smooth blocks for servos, LEDs, and tones',
+        f3Title: 'Image & Teachable Machine', f3Desc: 'Train instant 0 KB local object classes in the browser OR paste any standard 224×224 Teachable Machine model.',
         f3a: 'Supports 2–12 classes plus explicit unsure (0) handling', f3b: 'Confidence threshold & N-frame stability blocks', f3c: 'Works in both MakeCode simulator and real USB V2',
         instTitle: 'Install in Official MakeCode in 3 Steps', instSub: 'Works on makecode.microbit.org with any micro:bit V2.',
         step1: 'Open makecode.microbit.org → create a new project → click Extensions.',
@@ -276,7 +288,7 @@
         protoTitle: 'Privacy-First Architecture & Numeric Bridge',
         protoSub: "No camera pixels or audio ever leave the student's browser. Only validated integers cross USB Serial (115200 baud).",
         th1: 'Protocol', th2: 'EventBus ID', th3: 'Valid Range', th4: 'What Crosses USB',
-        pV1: 'Image class (0–12) & top score (0–100)', pH1: '5-finger bitmask, pinch flag, quantized index fingertip (x, y)', pH2: 'Custom trained hand class (0–6), thumb–index spread, hand closeness',
+        pV1: 'Image class (0–12) & top score (0–100)', pH1: '5-finger bitmask, pinch flag, quantized index fingertip (x, y)', pH2: 'Custom trained hand class (0–6), thumb–index spread, hand closeness', pA1: 'Sound class (0 = quiet, 1–12 = clap/whistle/voice/custom) & score (0–100)',
         creatorHeading: 'About the Creator', creatorName: 'ARTHONG1 · Educator & AI Maker',
         creatorBio: 'Building accessible, classroom-tested AI & physical computing tools so elementary and middle school students can train, inspect, and create with real machine learning models using micro:bit.',
         creatorGh: 'GitHub Profile ↗', creatorDemo: 'Try BEAT BAND AI ↗',
@@ -284,20 +296,22 @@
       },
       ko: {
         navFeatures: '핵심 기능', navInstall: '설치 방법', navProtocol: '보안·프로토콜', navCreator: '만든 사람',
-        badge: '오픈소스 MakeCode 공식 규격 확장 · v1.0.0 · 영/한 지원',
+        badge: '오픈소스 MakeCode 공식 규격 확장 · v2.0.0 · 영/한 지원',
         heroTitle: '전 세계 교실을 위한 micro:bit V2 올인원 인공지능 확장',
-        heroLead: '보드 단독 센서 머신러닝, 실시간 21점 손동작 추적, 티처블 머신 이미지 AI를 하나의 MakeCode 확장으로 통합하고, 브라우저 AI 허브 웹앱과 1:1로 연동했습니다.',
+        heroLead: '보드 단독 센서 머신러닝, 21점 손동작 추적, 0KB 실시간 소리 AI, 이미지 AI와 범용 유틸리티를 하나의 MakeCode 확장에 담고 학생용 노트북에 최적화했습니다.',
         ctaApp: '연동 웹앱 바로 체험하기 ↗', ctaInstall: 'MakeCode에 설치하기',
         blk1: '💡 손동작이 [손바닥 ▾]으로 바뀔 때', blk2: '[높은 도] 음을 [125 ms] 동안 배경에서 재생',
         blk3: '💡 [밝기 ▾] 1초 예시를 (1)번 분류에 추가하기', blk4: '💡 이미지 AI 결과가 (1)번으로 바뀔 때',
         val1: '엄지–검지 벌림 거리 (0~100)', val2: '검지 끝 LED 열 x (0~4)', val3: '배운 것과 너무 다른가요? (이상치)',
-        featTitle: '세 가지 진짜 AI 엔진을 하나의 보라색 툴박스에',
-        featSub: 'MakeCode 언어 설정에 따라 영어·한국어 블록이 자동 전환되며, 카메라 영상은 외부로 전송되지 않습니다.',
+        featTitle: '네 가지 진짜 AI 엔진과 범용 도구를 보라색 툴박스 하나로',
+        featSub: 'MakeCode 언어 설정에 따라 영어·한국어 블록이 자동 전환되며, 저사양 학생용 노트북에서도 외부 업로드 없이 안전하게 작동합니다.',
         f1Title: '온보드 센서 AI', f1Desc: '컴퓨터 연결 없이 micro:bit V2 자체에서 실시간 KNN 학습과 판정을 수행합니다.',
         f1a: '7종 센서: 밝기·소리·기울기·움직임·온도·나침반·자기장', f1b: 'A/B 버튼이나 숫자로 최대 6개 분류 직접 수집', f1c: '닮은 정도, 연속 확인, 이상치(처음 보는 상태) 감지',
         f2Title: '실시간 21점 손동작 AI', f2Desc: '브라우저 MediaPipe로 손목·손가락 21곳을 추적해 허공 악기와 제스처 제어기를 만듭니다.',
         f2a: '기본 5동작 + 학생이 직접 가르친 손동작(1~6번)', f2b: '손가락별 펴짐 조건과 편 손가락 수', f2c: '검지 X·Y, LED(0~4), 엄지–검지 벌림 거리와 손 크기',
-        f3Title: '이미지 · 티처블 머신 AI', f3Desc: '표준 224×224 구글 티처블 머신 이미지 모델을 MakeCode 블록으로 바로 연결합니다.',
+        f4Title: '실시간 소리 AI', f4Desc: '외부 모델 다운로드 없는 0KB 웹 오디오 FFT 엔진으로 박수·휘파람·말소리 또는 나만의 2~6개 소리를 즉시 구분합니다.',
+        f4a: '느린 학교 와이파이·오프라인에서도 즉시 실행', f4b: '기본 3종 소리 + 18차원 주파수 지문 직접 학습', f4c: '서보·LED·음높이용 범위 변환 및 떨림 방지 블록 포함',
+        f3Title: '이미지 · 티처블 머신 AI', f3Desc: '브라우저 내장 0KB 즉시 물건 학습과 표준 224×224 티처블 머신 이미지 모델 연결을 모두 지원합니다.',
         f3a: '2~12개 분류 및 헷갈림(0번) 명시적 처리', f3b: '최고 점수 기준 이상 조건 · N번 연속 확인 블록', f3c: 'MakeCode 가상 보드와 실물 USB V2 모두 지원',
         instTitle: '공식 MakeCode에 3단계로 설치하기', instSub: 'makecode.microbit.org에서 micro:bit V2와 함께 바로 쓸 수 있습니다.',
         step1: 'makecode.microbit.org에서 새 프로젝트를 열고 [확장(Extensions)]을 클릭합니다.',
@@ -307,7 +321,7 @@
         protoTitle: '교실 안전 프라이버시 & 숫자 전용 프로토콜',
         protoSub: '사진·영상·음성은 학생 브라우저 밖으로 나가지 않으며, 검증된 정수 패킷만 USB 시리얼(115200 baud)로 전달됩니다.',
         th1: '프로토콜', th2: '이벤트버스 ID', th3: '허용 범위', th4: 'USB로 전달되는 정보',
-        pV1: '이미지 분류 번호(0~12)와 최고 점수(0~100)', pH1: '손가락 5개 비트마스크, 집기 여부, 검지 끝 좌표(x, y)', pH2: '직접 가르친 손동작 번호(0~6), 엄지–검지 벌림 거리, 손 크기',
+        pV1: '이미지 분류 번호(0~12)와 최고 점수(0~100)', pH1: '손가락 5개 비트마스크, 집기 여부, 검지 끝 좌표(x, y)', pH2: '직접 가르친 손동작 번호(0~6), 엄지–검지 벌림 거리, 손 크기', pA1: '소리 분류 번호(0=조용함, 1~12=박수·휘파람·말소리·내 소리)와 점수(0~100)',
         creatorHeading: '만든 사람', creatorName: 'ARTHONG1 · 교육자 & AI 메이커',
         creatorBio: '초·중등 학생들이 micro:bit와 진짜 머신러닝 모델로 직접 데이터를 모으고 실험하며 창작할 수 있는 교실 친화형 AI·피지컬 컴퓨팅 도구를 만듭니다.',
         creatorGh: 'GitHub 프로필 ↗', creatorDemo: 'BEAT BAND AI 체험하기 ↗',

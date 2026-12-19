@@ -61,3 +61,23 @@ aiLab.onImageChanged(function () {
 aiLab.onImageFrame(function () {
     let _c = aiLab.imageClass()
 })
+
+// Sound AI (A1) & Universal AI Utilities
+aiLab.onSoundType(aiLab.SoundType.Clap, function () {
+    basic.showIcon(IconNames.Heart)
+})
+aiLab.onSoundClass(2, function () {
+    basic.showNumber(aiLab.soundClass())
+})
+aiLab.onSoundChanged(function () {
+    if (aiLab.isSoundType(aiLab.SoundType.Voice) && aiLab.soundScoreAtLeast(70) && aiLab.soundStable(2)) {
+        basic.showNumber(aiLab.soundScore())
+    }
+})
+aiLab.onSoundFrame(function () {
+    if (aiLab.isSoundClass(1) || aiLab.isBridgeActive()) {
+        let _st = aiLab.soundStreak()
+        let _hz = aiLab.scalePercent(aiLab.pinchSpread(), 220, 880)
+        let _sm = aiLab.smoothValue(50, _hz, 5)
+    }
+})

@@ -1,6 +1,6 @@
 # micro:bit AI Lab (`pxt-microbit-ai-lab`)
 
-**All-in-one AI extension for BBC micro:bit V2** — On-board sensor machine learning, real-time 21-point hand tracking, and Teachable Machine image AI in one MakeCode extension, with full **English & Korean (`한국어`)** block support.
+**All-in-one AI extension for BBC micro:bit V2** — On-board sensor machine learning, real-time 21-point hand tracking, zero-download Web Audio FFT sound AI, Teachable Machine & instant local image AI, plus universal AI utility blocks in one MakeCode extension with full **English & Korean (`한국어`)** support.
 
 [🌐 Project Page (GitHub Pages)](https://arthong1.github.io/pxt-microbit-ai-lab/) · [🎹 Live Companion Web App (BEAT BAND AI)](https://beat-band-ai.pages.dev/#training) · [🔒 Security & Privacy](SECURITY.md)
 
@@ -16,11 +16,16 @@ Students shouldn't have to choose between toy demos and complex code to experien
 2. **Real-Time 21-Point Hand AI (Browser → USB Serial / Simulator)**
    - Connects seamlessly to the companion web app running Google MediaPipe Hand Landmarker in the browser.
    - Events & conditions for built-in gestures (`open palm`, `fist`, `victory`, `pointing`, `pinch`) **and custom trained hand gestures (classes 1–6)**, individual finger states, index fingertip `(x, y)` & LED `(0–4)` mapping, plus continuous **thumb–index spread (0–100)** and **hand closeness/size (0–100)** for air-instrument / Theremin projects.
-3. **Image & Teachable Machine AI (Browser → USB Serial / Simulator)**
-   - Paste any standard Google Teachable Machine image model URL (`224×224`, 2–12 classes) in the companion web app and react immediately with MakeCode blocks (`on image AI class`, `score >= limit`, `same class N times in a row`).
-4. **Classroom-Safe Privacy by Design**
-   - All camera & ML inference happens **100% locally in the browser**.
-   - Only compact validated integers (`V1:`, `H1:`, `H2:`) ever cross USB serial (`115200 baud`). No images, videos, or audio are uploaded or sent to the micro:bit.
+3. **Real-Time Sound AI (`A1` — 0 KB Pure Web Audio FFT)**
+   - Runs instantaneously on any school Chromebook with zero external ML download.
+   - Detects built-in sounds (`clap`, `whistle`, `voice`, `quiet`) **or 2–6 custom student-trained sounds** using 18D spectral fingerprints. Zero audio is ever recorded or uploaded.
+4. **Image & Teachable Machine AI (`V1`)**
+   - Supports both **instant zero-download local training** in the companion web app AND standard Google Teachable Machine image models (`224×224`, 2–12 classes).
+5. **Universal AI Utility Blocks**
+   - `scalePercent` (map any 0–100 AI signal to servo angles 0–180 or musical frequencies 220–880 Hz), `smoothValue` (jitter-free exponential smoothing), and `isBridgeActive` (2s connection watchdog).
+6. **Classroom-Safe Privacy by Design**
+   - All camera, microphone & ML inference happens **100% locally in the browser**.
+   - Only compact validated integers (`V1:`, `H1:`, `H2:`, `A1:`) ever cross USB serial (`115200 baud`). No images, videos, or audio are uploaded or sent to the micro:bit.
 
 ---
 
@@ -107,6 +112,7 @@ aiLab.onImageClass(0, function () {
 | `V1:<n>` | `32011` | `1..1313` | `1 + classId * 101 + score` (`classId`: 0 = unsure, 1–12; `score`: 0–100) |
 | `H1:<n>` | `32111` | `1..28225` | `1` = no hand; else `2 + fingerMask(0..31) + 32*pinch + 64*(x + 21*y)` (`x,y`: 0..20) |
 | `H2:<n>` | `32115` | `1..3087` | `1 + customClass(0..6) + 7*(spread(0..20) + 21*size(0..20))` |
+| `A1:<n>` | `32211` | `1..1313` | `1 + soundClass(0..12) * 101 + score` (`0` = quiet/unsure, `1` = clap, `2` = whistle, `3` = voice, or custom 1–6) |
 
 ---
 

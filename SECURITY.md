@@ -9,6 +9,7 @@
   - `V1:<n>` (`1..1313`) — Image AI class index (0–12) and confidence score (0–100)
   - `H1:<n>` (`1..28225`) — Hand landmark finger bitmask, pinch flag, and quantized index fingertip `(x, y)`
   - `H2:<n>` (`1..3087`) — Custom trained hand class (0–6), thumb-index spread (0–100), and relative hand size (0–100)
+  - `A1:<n>` (`1..1313`) — Real-time sound AI class index (0–12) and score/level (0–100); zero audio recordings ever leave the browser
 - **Strict input validation**: Every incoming serial line is verified against exact prefix, integer format, and upper/lower bounds before updating internal state or raising events. Malformed lines are silently discarded.
 - **Bounded memory**: On-board sensor learning caps classes (`<= 6`) and samples per class (`<= 12`) to prevent out-of-memory conditions on micro:bit V2.
 
@@ -16,6 +17,7 @@
 
 | Version | Supported |
 | ------- | --------- |
+| 2.x     | Yes       |
 | 1.x     | Yes       |
 
 ## Reporting a Vulnerability

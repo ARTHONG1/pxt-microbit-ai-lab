@@ -40,5 +40,19 @@
   "aiLab.imageStable": "같은 이미지 분류가 지정한 횟수 이상 연속으로 들어오면 참입니다.",
   "aiLab.imageClass": "현재 이미지 AI 분류 번호(1~12)입니다. 헷갈림이거나 수신 전이면 0입니다.",
   "aiLab.imageScore": "이미지 AI 최고 점수(0~100)입니다.",
-  "aiLab.imageStreak": "같은 이미지 분류를 연속으로 받은 횟수입니다."
+  "aiLab.imageStreak": "같은 이미지 분류를 연속으로 받은 횟수입니다.",
+  "aiLab.isBridgeActive": "최근 2초 안에 브라우저에서 AI 신호가 들어왔으면 참입니다.",
+  "aiLab.scalePercent": "0~100 사이의 AI 값(거리·위치·소리·점수)을 서보 각도(0~180)나 음높이(220~880) 같은 원하는 범위로 변환합니다.",
+  "aiLab.smoothValue": "값이 갑자기 튀지 않도록 이전 값에서 목표 값으로 부드럽게 따라가게 합니다.",
+  "aiLab.onSoundType": "소리 AI가 선택한 기본 소리(조용함·박수·휘파람·말소리)로 바뀔 때 실행됩니다.",
+  "aiLab.onSoundClass": "소리 AI 결과가 지정한 분류 번호(1~12, 0은 조용함·헷갈림)로 바뀔 때 실행됩니다.",
+  "aiLab.onSoundChanged": "소리 AI 결과가 바뀔 때마다 실행됩니다.",
+  "aiLab.onSoundFrame": "브라우저에서 소리 AI 판단이 도착할 때마다 실행됩니다.",
+  "aiLab.isSoundType": "현재 소리가 선택한 기본 소리 종류와 같으면 참입니다.",
+  "aiLab.isSoundClass": "현재 소리 AI 결과가 지정한 분류 번호(1~12)와 같으면 참입니다.",
+  "aiLab.soundScoreAtLeast": "소리 AI 점수(세기·유사도)가 지정한 기준 이상이면 참입니다.",
+  "aiLab.soundStable": "조용함이 아닌 같은 소리 분류가 지정한 횟수 이상 연속으로 나오면 참입니다.",
+  "aiLab.soundClass": "현재 소리 AI 분류 번호(1~12)입니다. 조용함이나 헷갈림이면 0입니다.",
+  "aiLab.soundScore": "소리 AI 점수(0~100)입니다.",
+  "aiLab.soundStreak": "같은 소리 분류를 연속으로 받은 횟수입니다."
 }
