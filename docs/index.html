@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>micro:bit AI Lab · All-in-One AI Extension for MakeCode</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236935cc'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='14' fill='%236ff3d6'%3EAI%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="All-in-one AI extension for BBC micro:bit V2: on-board sensor ML, real-time 21-point hand tracking, and Teachable Machine image AI with English and Korean blocks.">
+  <style>
+    :root{
+      --bg:#0b0c1a;--surface:#15172e;--card:#1b1d38;--line:#323562;
+      --ink:#f4f5ff;--muted:#b4b8da;--accent:#9b7bff;--mint:#6ff3d6;--lime:#d5ff7a;--amber:#ffcf8b;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+      background:
+        radial-gradient(900px 520px at 12% -5%, #37237780, transparent 60%),
+        radial-gradient(760px 440px at 90% 10%, #10555866, transparent 58%),
+        var(--bg);
+    }
+    a{color:var(--mint);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{width:min(1100px,92%);margin:0 auto}
+    header{
+      position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+      background:#0b0c1ad9;border-bottom:1px solid #ffffff14;
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;flex-wrap:wrap;padding:8px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.03em;color:#fff}
+    .logo{
+      width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg,#7844e8,#3bd8c6);color:#0f0d22;font-weight:900;font-size:16px;
+      box-shadow:0 6px 20px #7844e860;
+    }
+    .links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:650}
+    .links a{color:var(--muted)}
+    .links a:hover{color:#fff;text-decoration:none}
+    .lang{
+      display:inline-flex;background:#121329;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;
+    }
+    .lang button{
+      border:0;background:transparent;color:var(--muted);font:700 12px/1 system-ui;padding:7px 12px;border-radius:999px;cursor:pointer;
+    }
+    .lang button[aria-pressed=true]{background:var(--accent);color:#100d24}
+    .hero{padding:64px 0 42px;display:grid;grid-template-columns:1.18fr .82fr;gap:28px;align-items:center}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+      background:#221c47;border:1px solid #6945c988;color:#d9ccff;font-size:13px;font-weight:700;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+    h1{margin:16px 0 14px;font-size:clamp(32px,4.4vw,52px);line-height:1.12;letter-spacing:-.04em}
+    .grad{background:linear-gradient(95deg,#fff,#b7a0ff 55%,#76f6db);-webkit-background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:17px;margin:0 0 24px;max-width:58ch}
+    .cta{display:flex;gap:11px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;
+      font-weight:800;font-size:15px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;
+    }
+    .btn.primary{background:linear-gradient(135deg,#8d5eff,#5adcc3);color:#0f0d22;border:0;box-shadow:0 10px 28px #7a4df245}
+    .btn:hover{transform:translateY(-1px);text-decoration:none}
+    .panel{
+      background:linear-gradient(155deg,#1d1e3b,#131429);border:1px solid var(--line);
+      border-radius:22px;padding:20px;box-shadow:0 20px 55px #05051075;
+    }
+    .block-stack{display:grid;gap:10px}
+    .blk{
+      border-radius:11px;padding:11px 14px;font:700 13.5px/1.35 system-ui;color:#fff;
+      background:#6935cc;border-left:5px solid #c6abff;box-shadow:0 4px 14px #00000038;
+    }
+    .blk.sub{margin-left:18px;background:#3a4fb8;border-left-color:#93c5ff}
+    .blk.val{display:inline-block;border-radius:999px;background:#592bb0;border:1px solid #b493ff;padding:6px 12px;font-size:12.5px}
+    .pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+    section{padding:36px 0}
+    h2{margin:0 0 10px;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em}
+    .sublead{color:var(--muted);margin:0 0 22px}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .card h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
+    .tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#262952;color:var(--mint)}
+    .tag.amber{color:var(--amber)}
+    .tag.lime{color:var(--lime)}
+    .card p{margin:0;color:var(--muted);font-size:14.5px}
+    .card ul{margin:12px 0 0;padding-left:18px;color:#d6d8f0;font-size:14px}
+    .card li{margin:4px 0}
+    .install-box{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      background:#0e1024;border:1px solid #4c4986;border-radius:14px;padding:12px 14px;margin:14px 0;
+    }
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--lime);word-break:break-all}
+    .copy{
+      border:1px solid #635ba6;background:#252150;color:#fff;border-radius:9px;padding:7px 12px;
+      font:700 13px/1 system-ui;cursor:pointer;white-space:nowrap;
+    }
+    table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);font-size:14px}
+    th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #ffffff12}
+    th{background:#14152c;color:#dcd6ff;font-weight:800}
+    td{color:#d5d7ef}
+    .creator{
+      display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+      background:linear-gradient(135deg,#241d4b,#16263a);border:1px solid #594b98;border-radius:22px;padding:24px;
+    }
+    .avatar{
+      width:74px;height:74px;border-radius:20px;display:grid;place-items:center;flex:none;
+      background:linear-gradient(135deg,#9b7bff,#6ff3d6);color:#120f24;font:900 28px/1 system-ui;
+    }
+    .creator h3{margin:0 0 6px;font-size:21px}
+    .creator p{margin:0 0 12px;color:#cfd4ee;max-width:64ch;font-size:14.5px}
+    footer{padding:36px 0 48px;color:var(--muted);font-size:13.5px;border-top:1px solid #ffffff12;margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    @media(max-width:860px){.hero,.grid3,.grid2{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="logo">AI</span><span>micro:bit AI Lab</span></div>
+      <nav class="links" aria-label="Primary">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
+        <a href="#protocol" data-i18n="navProtocol">Protocol</a>
+        <a href="#creator" data-i18n="navCreator">Creator</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button id="btnEn" aria-pressed="true">EN</button>
+          <button id="btnKo" aria-pressed="false">한국어</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge"><span class="dot"></span><span data-i18n="badge">Open-Source MakeCode Extension · v1.0.0 · EN / 한국어</span></span>
+        <h1><span class="grad" data-i18n="heroTitle">Real AI on micro:bit V2 — Made for Every Classroom</span></h1>
+        <p class="lead" data-i18n="heroLead">One MakeCode extension uniting on-board sensor machine learning, 21-point real-time hand tracking, and Teachable Machine image models — paired 1:1 with a privacy-first browser AI hub.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://beat-band-ai.pages.dev/#training" target="_blank" rel="noopener noreferrer" data-i18n="ctaApp">Launch Companion Web App ↗</a>
+          <a class="btn" href="#install" data-i18n="ctaInstall">Add to MakeCode</a>
+          <a class="btn" href="https://github.com/ARTHONG1/pxt-microbit-ai-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="panel" aria-label="MakeCode block preview">
+        <div class="block-stack">
+          <div class="blk" data-i18n="blk1">💡 on hand gesture [open palm ▾]</div>
+          <div class="blk sub" data-i18n="blk2">play tone [High C] for [125 ms] in background</div>
+          <div class="blk" data-i18n="blk3">💡 record 1s [light ▾] example for class (1)</div>
+          <div class="blk" data-i18n="blk4">💡 on image AI class (1)</div>
+          <div class="pill-row">
+            <span class="blk val" data-i18n="val1">thumb–index spread (0–100)</span>
+            <span class="blk val" data-i18n="val2">index LED x (0–4)</span>
+            <span class="blk val" data-i18n="val3">input is unusual (anomaly)?</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 data-i18n="featTitle">Three Real AI Engines, One Unified Toolbox</h2>
+      <p class="sublead" data-i18n="featSub">Automatically adapts to English or Korean in Microsoft MakeCode, with zero external cloud uploads.</p>
+      <div class="grid3">
+        <article class="card">
+          <h3><span data-i18n="f1Title">On-Board Sensor AI</span> <span class="tag lime">V2 Standalone</span></h3>
+          <p data-i18n="f1Desc">Train and run real k-NN machine learning right inside the micro:bit with zero computer connection.</p>
+          <ul>
+            <li data-i18n="f1a">7 sensors: Light, Sound, Tilt, Motion, Temp, Compass, Magnet</li>
+            <li data-i18n="f1b">Record up to 6 classes with A/B buttons or numbers</li>
+            <li data-i18n="f1c">Similarity score, streak filter, and anomaly detection</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><span data-i18n="f2Title">21-Point Hand AI</span> <span class="tag amber">H1 + H2</span></h3>
+          <p data-i18n="f2Desc">Track wrist &amp; finger landmarks in real time via MediaPipe in the browser — build air instruments and gesture controllers.</p>
+          <ul>
+            <li data-i18n="f2a">Built-in gestures + custom trained hand classes (1–6)</li>
+            <li data-i18n="f2b">Individual finger booleans &amp; extended finger count</li>
+            <li data-i18n="f2c">Index X/Y, LED (0–4), thumb–index spread &amp; hand closeness</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><span data-i18n="f3Title">Image &amp; Teachable Machine</span> <span class="tag">V1</span></h3>
+          <p data-i18n="f3Desc">Bring any standard 224×224 Google Teachable Machine image model straight into micro:bit blocks.</p>
+          <ul>
+            <li data-i18n="f3a">Supports 2–12 classes plus explicit unsure (0) handling</li>
+            <li data-i18n="f3b">Confidence threshold &amp; N-frame stability blocks</li>
+            <li data-i18n="f3c">Works in both MakeCode simulator and real USB V2</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 data-i18n="instTitle">Install in Official MakeCode in 3 Steps</h2>
+      <p class="sublead" data-i18n="instSub">Works on makecode.microbit.org with any micro:bit V2.</p>
+      <div class="card">
+        <ol style="margin:0 0 12px;padding-left:20px;color:#dfe1f8">
+          <li data-i18n="step1">Open <strong>makecode.microbit.org</strong> → create a new project → click <strong>Extensions</strong>.</li>
+          <li data-i18n="step2">Copy and paste the GitHub repository URL below into the search box and press Enter.</li>
+          <li data-i18n="step3">Use the purple <strong>AI Lab (인공지능)</strong> blocks — and connect via USB to the companion web app when using Hand or Image AI.</li>
+        </ol>
+        <div class="install-box">
+          <code id="repoUrl">https://github.com/ARTHONG1/pxt-microbit-ai-lab</code>
+          <button class="copy" id="copyBtn" data-i18n="copyBtn">Copy URL</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="protocol">
+      <h2 data-i18n="protoTitle">Privacy-First Architecture &amp; Numeric Bridge</h2>
+      <p class="sublead" data-i18n="protoSub">No camera pixels or audio ever leave the student's browser. Only validated integers cross USB Serial (115200 baud).</p>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="th1">Protocol</th>
+            <th data-i18n="th2">EventBus ID</th>
+            <th data-i18n="th3">Valid Range</th>
+            <th data-i18n="th4">What Crosses USB</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>V1:&lt;n&gt;</code></td><td>32011</td><td>1 – 1313</td><td data-i18n="pV1">Image class (0–12) &amp; top score (0–100)</td></tr>
+          <tr><td><code>H1:&lt;n&gt;</code></td><td>32111</td><td>1 – 28225</td><td data-i18n="pH1">5-finger bitmask, pinch flag, quantized index fingertip (x, y)</td></tr>
+          <tr><td><code>H2:&lt;n&gt;</code></td><td>32115</td><td>1 – 3087</td><td data-i18n="pH2">Custom trained hand class (0–6), thumb–index spread, hand closeness</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="creator">
+      <h2 data-i18n="creatorHeading">About the Creator</h2>
+      <div class="creator">
+        <div class="avatar" aria-hidden="true">AI</div>
+        <div>
+          <h3 data-i18n="creatorName">ARTHONG1 · Educator &amp; AI Maker</h3>
+          <p data-i18n="creatorBio">Building accessible, classroom-tested AI &amp; physical computing tools so elementary and middle school students can train, inspect, and create with real machine learning models using micro:bit.</p>
+          <div class="cta">
+            <a class="btn" href="https://github.com/ARTHONG1" target="_blank" rel="noopener noreferrer" data-i18n="creatorGh">GitHub Profile ↗</a>
+            <a class="btn" href="https://beat-band-ai.pages.dev/#training" target="_blank" rel="noopener noreferrer" data-i18n="creatorDemo">Try BEAT BAND AI ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>MIT License · micro:bit AI Lab (<code>pxt-microbit-ai-lab</code>)</span>
+    <span data-i18n="footNote">100% browser-side ML · Built for BBC micro:bit V2 &amp; Microsoft MakeCode</span>
+  </footer>
+
+  <script>
+    const copy = {
+      en: {
+        navFeatures: 'Features', navInstall: 'Install', navProtocol: 'Protocol', navCreator: 'Creator',
+        badge: 'Open-Source MakeCode Extension · v1.0.0 · EN / 한국어',
+        heroTitle: 'Real AI on micro:bit V2 — Made for Every Classroom',
+        heroLead: 'One MakeCode extension uniting on-board sensor machine learning, 21-point real-time hand tracking, and Teachable Machine image models — paired 1:1 with a privacy-first browser AI hub.',
+        ctaApp: 'Launch Companion Web App ↗', ctaInstall: 'Add to MakeCode',
+        blk1: '💡 on hand gesture [open palm ▾]', blk2: 'play tone [High C] for [125 ms] in background',
+        blk3: '💡 record 1s [light ▾] example for class (1)', blk4: '💡 on image AI class (1)',
+        val1: 'thumb–index spread (0–100)', val2: 'index LED x (0–4)', val3: 'input is unusual (anomaly)?',
+        featTitle: 'Three Real AI Engines, One Unified Toolbox',
+        featSub: 'Automatically adapts to English or Korean in Microsoft MakeCode, with zero external cloud uploads.',
+        f1Title: 'On-Board Sensor AI', f1Desc: 'Train and run real k-NN machine learning right inside the micro:bit with zero computer connection.',
+        f1a: '7 sensors: Light, Sound, Tilt, Motion, Temp, Compass, Magnet', f1b: 'Record up to 6 classes with A/B buttons or numbers', f1c: 'Similarity score, streak filter, and anomaly detection',
+        f2Title: '21-Point Hand AI', f2Desc: 'Track wrist & finger landmarks in real time via MediaPipe in the browser — build air instruments and gesture controllers.',
+        f2a: 'Built-in gestures + custom trained hand classes (1–6)', f2b: 'Individual finger booleans & extended finger count', f2c: 'Index X/Y, LED (0–4), thumb–index spread & hand closeness',
+        f3Title: 'Image & Teachable Machine', f3Desc: 'Bring any standard 224×224 Google Teachable Machine image model straight into micro:bit blocks.',
+        f3a: 'Supports 2–12 classes plus explicit unsure (0) handling', f3b: 'Confidence threshold & N-frame stability blocks', f3c: 'Works in both MakeCode simulator and real USB V2',
+        instTitle: 'Install in Official MakeCode in 3 Steps', instSub: 'Works on makecode.microbit.org with any micro:bit V2.',
+        step1: 'Open makecode.microbit.org → create a new project → click Extensions.',
+        step2: 'Copy and paste the GitHub repository URL below into the search box and press Enter.',
+        step3: 'Use the purple AI Lab blocks — and connect via USB to the companion web app when using Hand or Image AI.',
+        copyBtn: 'Copy URL', copied: 'Copied!',
+        protoTitle: 'Privacy-First Architecture & Numeric Bridge',
+        protoSub: "No camera pixels or audio ever leave the student's browser. Only validated integers cross USB Serial (115200 baud).",
+        th1: 'Protocol', th2: 'EventBus ID', th3: 'Valid Range', th4: 'What Crosses USB',
+        pV1: 'Image class (0–12) & top score (0–100)', pH1: '5-finger bitmask, pinch flag, quantized index fingertip (x, y)', pH2: 'Custom trained hand class (0–6), thumb–index spread, hand closeness',
+        creatorHeading: 'About the Creator', creatorName: 'ARTHONG1 · Educator & AI Maker',
+        creatorBio: 'Building accessible, classroom-tested AI & physical computing tools so elementary and middle school students can train, inspect, and create with real machine learning models using micro:bit.',
+        creatorGh: 'GitHub Profile ↗', creatorDemo: 'Try BEAT BAND AI ↗',
+        footNote: '100% browser-side ML · Built for BBC micro:bit V2 & Microsoft MakeCode'
+      },
+      ko: {
+        navFeatures: '핵심 기능', navInstall: '설치 방법', navProtocol: '보안·프로토콜', navCreator: '만든 사람',
+        badge: '오픈소스 MakeCode 공식 규격 확장 · v1.0.0 · 영/한 지원',
+        heroTitle: '전 세계 교실을 위한 micro:bit V2 올인원 인공지능 확장',
+        heroLead: '보드 단독 센서 머신러닝, 실시간 21점 손동작 추적, 티처블 머신 이미지 AI를 하나의 MakeCode 확장으로 통합하고, 브라우저 AI 허브 웹앱과 1:1로 연동했습니다.',
+        ctaApp: '연동 웹앱 바로 체험하기 ↗', ctaInstall: 'MakeCode에 설치하기',
+        blk1: '💡 손동작이 [손바닥 ▾]으로 바뀔 때', blk2: '[높은 도] 음을 [125 ms] 동안 배경에서 재생',
+        blk3: '💡 [밝기 ▾] 1초 예시를 (1)번 분류에 추가하기', blk4: '💡 이미지 AI 결과가 (1)번으로 바뀔 때',
+        val1: '엄지–검지 벌림 거리 (0~100)', val2: '검지 끝 LED 열 x (0~4)', val3: '배운 것과 너무 다른가요? (이상치)',
+        featTitle: '세 가지 진짜 AI 엔진을 하나의 보라색 툴박스에',
+        featSub: 'MakeCode 언어 설정에 따라 영어·한국어 블록이 자동 전환되며, 카메라 영상은 외부로 전송되지 않습니다.',
+        f1Title: '온보드 센서 AI', f1Desc: '컴퓨터 연결 없이 micro:bit V2 자체에서 실시간 KNN 학습과 판정을 수행합니다.',
+        f1a: '7종 센서: 밝기·소리·기울기·움직임·온도·나침반·자기장', f1b: 'A/B 버튼이나 숫자로 최대 6개 분류 직접 수집', f1c: '닮은 정도, 연속 확인, 이상치(처음 보는 상태) 감지',
+        f2Title: '실시간 21점 손동작 AI', f2Desc: '브라우저 MediaPipe로 손목·손가락 21곳을 추적해 허공 악기와 제스처 제어기를 만듭니다.',
+        f2a: '기본 5동작 + 학생이 직접 가르친 손동작(1~6번)', f2b: '손가락별 펴짐 조건과 편 손가락 수', f2c: '검지 X·Y, LED(0~4), 엄지–검지 벌림 거리와 손 크기',
+        f3Title: '이미지 · 티처블 머신 AI', f3Desc: '표준 224×224 구글 티처블 머신 이미지 모델을 MakeCode 블록으로 바로 연결합니다.',
+        f3a: '2~12개 분류 및 헷갈림(0번) 명시적 처리', f3b: '최고 점수 기준 이상 조건 · N번 연속 확인 블록', f3c: 'MakeCode 가상 보드와 실물 USB V2 모두 지원',
+        instTitle: '공식 MakeCode에 3단계로 설치하기', instSub: 'makecode.microbit.org에서 micro:bit V2와 함께 바로 쓸 수 있습니다.',
+        step1: 'makecode.microbit.org에서 새 프로젝트를 열고 [확장(Extensions)]을 클릭합니다.',
+        step2: '아래 GitHub 저장소 주소를 복사해 검색창에 붙여넣고 Enter를 누릅니다.',
+        step3: '보라색 [인공지능(AI Lab)] 블록을 꺼내 코딩하고, 손동작·이미지 AI는 연동 웹앱과 USB로 연결합니다.',
+        copyBtn: '주소 복사', copied: '복사됨!',
+        protoTitle: '교실 안전 프라이버시 & 숫자 전용 프로토콜',
+        protoSub: '사진·영상·음성은 학생 브라우저 밖으로 나가지 않으며, 검증된 정수 패킷만 USB 시리얼(115200 baud)로 전달됩니다.',
+        th1: '프로토콜', th2: '이벤트버스 ID', th3: '허용 범위', th4: 'USB로 전달되는 정보',
+        pV1: '이미지 분류 번호(0~12)와 최고 점수(0~100)', pH1: '손가락 5개 비트마스크, 집기 여부, 검지 끝 좌표(x, y)', pH2: '직접 가르친 손동작 번호(0~6), 엄지–검지 벌림 거리, 손 크기',
+        creatorHeading: '만든 사람', creatorName: 'ARTHONG1 · 교육자 & AI 메이커',
+        creatorBio: '초·중등 학생들이 micro:bit와 진짜 머신러닝 모델로 직접 데이터를 모으고 실험하며 창작할 수 있는 교실 친화형 AI·피지컬 컴퓨팅 도구를 만듭니다.',
+        creatorGh: 'GitHub 프로필 ↗', creatorDemo: 'BEAT BAND AI 체험하기 ↗',
+        footNote: '100% 브라우저 로컬 AI · BBC micro:bit V2 & Microsoft MakeCode용'
+      }
+    };
+    let lang = (navigator.language || '').startsWith('ko') ? 'ko' : 'en';
+    function setLang(next) {
+      lang = next;
+      document.documentElement.lang = next;
+      document.getElementById('btnEn').setAttribute('aria-pressed', next === 'en');
+      document.getElementById('btnKo').setAttribute('aria-pressed', next === 'ko');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (copy[next][k]) el.textContent = copy[next][k];
+      });
+    }
+    document.getElementById('btnEn').onclick = () => setLang('en');
+    document.getElementById('btnKo').onclick = () => setLang('ko');
+    document.getElementById('copyBtn').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('repoUrl').textContent.trim());
+        const b = document.getElementById('copyBtn');
+        b.textContent = copy[lang].copied;
+        setTimeout(() => { b.textContent = copy[lang].copyBtn; }, 1800);
+      } catch {}
+    };
+    setLang(lang);
+  </script>
+</body>
+</html>

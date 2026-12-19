@@ -1,0 +1,30 @@
+{
+  "name": "microbit-ai-lab",
+  "version": "1.0.0",
+  "description": "All-in-one AI extension for micro:bit V2: on-board sensor ML, 21-point hand tracking, and Teachable Machine image AI.",
+  "license": "MIT",
+  "dependencies": {
+    "core": "*",
+    "microphone": "*"
+  },
+  "files": [
+    "ai.ts",
+    "sensor.ts",
+    "hand.ts",
+    "vision.ts",
+    "README.md",
+    "_locales/ko/microbit-ai-lab-strings.json",
+    "_locales/ko/microbit-ai-lab-jsdoc-strings.json"
+  ],
+  "testFiles": [
+    "test.ts"
+  ],
+  "targetVersions": {
+    "target": "9.1.3",
+    "pxt": "13.3.3"
+  },
+  "supportedTargets": [
+    "microbit"
+  ],
+  "preferredEditor": "tsprj"
+}
