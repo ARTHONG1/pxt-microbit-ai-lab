@@ -77,6 +77,12 @@
     h2{margin:0 0 10px;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em}
     .sublead{color:var(--muted);margin:0 0 22px}
     .grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    #recipes .card{min-width:0;overflow-wrap:anywhere}
+    #recipes h3{flex-wrap:wrap}
+    #recipes details{margin:14px 0}
+    #recipes summary{cursor:pointer;color:var(--mint);font-weight:700}
+    #recipes ol{padding-left:22px;line-height:1.5;font-size:14px}
+    #recipes code{white-space:normal}
     .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
     .card h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
@@ -135,7 +141,7 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <span class="badge"><span class="dot"></span><span data-i18n="badge">Open-Source MakeCode Extension · v1.0.0 · EN / 한국어</span></span>
+        <span class="badge"><span class="dot"></span><span data-i18n="badge">Open-Source MakeCode Extension · v2.1.0 · EN / 한국어</span></span>
         <h1><span class="grad" data-i18n="heroTitle">Real AI on micro:bit V2 — Made for Every Classroom</span></h1>
         <p class="lead" data-i18n="heroLead">One MakeCode extension uniting on-board sensor machine learning, 21-point real-time hand tracking, and Teachable Machine image models — paired 1:1 with a privacy-first browser AI hub.</p>
         <div class="cta">
@@ -204,31 +210,42 @@
 
     <section id="recipes">
       <h2 data-i18n="recTitle">5 Ready-to-Teach Classroom Project Recipes</h2>
-      <p class="sublead" data-i18n="recSub">Each recipe fits a 40-minute lesson — no installation required, works on student Chromebooks with virtual board or real micro:bit V2.</p>
+      <p class="sublead" data-i18n="recSub">40 minutes in pairs: predict, build, test, explain. MakeCode and external models need internet. Check school USB permissions before using a V2.</p>
       <div class="grid2">
         <article class="card">
           <h3><span data-i18n="r1Title">1. Air Piano (5 Gestures → 5 Notes)</span> <span class="tag amber">Hand AI</span></h3>
           <p data-i18n="r1Desc">Play Do–Mi–Sol–High Do–High Mi in mid-air using 21-point hand tracking, then customize notes &amp; LED icons.</p>
-          <p style="margin-top:8px"><code>on hand gesture [open palm] → play High C + Heart</code></p>
+          <p style="margin-top:8px"><code data-i18n="plan1">Open palm → play high C and show a heart</code></p>
+          <details><summary data-i18n="lesson">40-minute lesson plan</summary><ol><li data-i18n="plan1s0">5 min · Match five gestures to notes.</li><li data-i18n="plan1s1">15 min · Try the hand pads and change one note in the blocks.</li><li data-i18n="plan1s2">15 min · Play a three-note phrase. Swap players and compare.</li><li data-i18n="plan1s3">5 min · Explain how to prevent accidental repeats.</li></ol></details>
+          <a class="btn" href="https://beat-band-ai.pages.dev/?lab=hand#training" target="_blank" rel="noopener noreferrer" data-i18n="plan1link">Open lab (Korean) ↗</a>
         </article>
         <article class="card">
           <h3><span data-i18n="r2Title">2. Clap Smart Nightlight</span> <span class="tag lime">0 KB Sound AI</span></h3>
           <p data-i18n="r2Desc">Calibrate classroom background noise in 2 seconds and toggle an LED lamp with a single clap — zero downloads.</p>
-          <p style="margin-top:8px"><code>on sound AI [clap] → toggle LED lamp</code></p>
+          <p style="margin-top:8px"><code data-i18n="plan2">Clap detected → invert lamp state</code></p>
+          <details><summary data-i18n="lesson">40-minute lesson plan</summary><ol><li data-i18n="plan2s0">5 min · Predict which noises might trigger the lamp.</li><li data-i18n="plan2s1">15 min · Choose the clap switch and measure two quiet seconds, or use the pad.</li><li data-i18n="plan2s2">15 min · Test five claps and five other sounds. Adjust the threshold.</li><li data-i18n="plan2s3">5 min · Compare false triggers before and after.</li></ol></details>
+          <a class="btn" href="https://beat-band-ai.pages.dev/?lab=audio#training" target="_blank" rel="noopener noreferrer" data-i18n="plan2link">Open lab (Korean) ↗</a>
         </article>
         <article class="card">
           <h3><span data-i18n="r3Title">3. Index Finger Laser &amp; Theremin</span> <span class="tag amber">H1 + H2</span></h3>
           <p data-i18n="r3Desc">Plot the fingertip directly onto the 5×5 LED grid or map thumb–index spread (0–100) to musical pitch with smoothValue.</p>
-          <p style="margin-top:8px"><code>led.plot(indexColumn(), indexRow())</code></p>
+          <p style="margin-top:8px"><code data-i18n="plan3">Every frame → clear LEDs → plot index column and row</code></p>
+          <details><summary data-i18n="lesson">40-minute lesson plan</summary><ol><li data-i18n="plan3s0">5 min · Find the four corners of the LED grid.</li><li data-i18n="plan3s1">15 min · Choose the laser theme. Move the tip with arrow keys or a camera.</li><li data-i18n="plan3s2">15 min · Draw a diagonal. Try the theremin and vary the pinch.</li><li data-i18n="plan3s3">5 min · Describe how a coordinate becomes a note or dot.</li></ol></details>
+          <a class="btn" href="https://beat-band-ai.pages.dev/?lab=hand#training" target="_blank" rel="noopener noreferrer" data-i18n="plan3link">Open lab (Korean) ↗</a>
         </article>
         <article class="card">
           <h3><span data-i18n="r4Title">4. On-Board Anomaly Guard</span> <span class="tag lime">V2 Standalone</span></h3>
           <p data-i18n="r4Desc">Teach normal desk light &amp; dark states with A/B buttons directly on micro:bit — trigger an alert when an unusual reading appears.</p>
-          <p style="margin-top:8px"><code>if isSensorAnomaly(40) → show Surprised</code></p>
+          <p style="margin-top:8px"><code data-i18n="plan4">A/B → record light as class 1/2; classify → if anomaly(40), show alert</code></p>
+          <details><summary data-i18n="lesson">40-minute lesson plan</summary><ol><li data-i18n="plan4s0">5 min · Predict normal light levels at two desks.</li><li data-i18n="plan4s1">15 min · Install the extension below. Record five light examples per class with A and B.</li><li data-i18n="plan4s2">15 min · Classify new readings. Change the anomaly limit and retest.</li><li data-i18n="plan4s3">5 min · Identify a reading that fooled the guard.</li></ol></details>
+          <a class="btn" href="https://makecode.microbit.org/" target="_blank" rel="noopener noreferrer" data-i18n="plan4link">Open MakeCode ↗</a>
         </article>
         <article class="card" style="grid-column:1/-1">
-          <h3><span data-i18n="r5Title">5. 10-Second Classroom Object Sorter (0 KB Local or Teachable Machine)</span> <span class="tag">Image AI</span></h3>
-          <p data-i18n="r5Desc">Train 2–6 classroom objects (pencil, eraser, empty desk) directly inside the browser with 0 KB uploads, or paste any Teachable Machine model URL. Save &amp; resume student progress with a single <code>.beat-ai.json</code> file.</p>
+          <h3><span data-i18n="r5Title">5. Classroom Object Sorter (0 KB Local or Teachable Machine)</span> <span class="tag">Image AI</span></h3>
+          <p data-i18n="r5Desc">Train 2–6 classroom objects (pencil, eraser, empty desk) directly inside the browser with 0 KB uploads, or link a compatible Teachable Machine image model. Save &amp; resume student progress with a single <code>.beat-ai.json</code> file.</p>
+          <p style="margin-top:8px"><code data-i18n="plan5">Image class 1 and score ≥ 80 → show a tick</code></p>
+          <details><summary data-i18n="lesson">40-minute lesson plan</summary><ol><li data-i18n="plan5s0">5 min · Pick two objects with different colors.</li><li data-i18n="plan5s1">15 min · Collect three local examples per object and apply training.</li><li data-i18n="plan5s2">15 min · Change the background. Test unseen photos at two thresholds.</li><li data-i18n="plan5s3">5 min · Save a backup and explain one mistake.</li></ol></details>
+          <a class="btn" href="https://beat-band-ai.pages.dev/?lab=image#training" target="_blank" rel="noopener noreferrer" data-i18n="plan5link">Open lab (Korean) ↗</a>
         </article>
       </div>
     </section>
@@ -252,7 +269,7 @@
     <section id="protocol">
       <h2 data-i18n="protoTitle">Privacy-First Architecture &amp; Numeric Bridge</h2>
       <p class="sublead" data-i18n="protoSub">No camera pixels or audio ever leave the student's browser. Only validated integers cross USB Serial (115200 baud).</p>
-      <table>
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="USB protocol / 통신 규격"><table>
         <thead>
           <tr>
             <th data-i18n="th1">Protocol</th>
@@ -267,7 +284,7 @@
           <tr><td><code>H2:&lt;n&gt;</code></td><td>32115</td><td>1 – 3087</td><td data-i18n="pH2">Custom trained hand class (0–6), thumb–index spread, hand closeness</td></tr>
           <tr><td><code>A1:&lt;n&gt;</code></td><td>32211</td><td>1 – 1313</td><td data-i18n="pA1">Sound class (0 = quiet, 1–12 = clap/whistle/voice/custom) &amp; score (0–100)</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </section>
 
     <section id="creator">
@@ -312,13 +329,44 @@
         f4a: 'Runs offline with zero external model download', f4b: 'Built-in presets + custom 18D spectral KNN training', f4c: 'Universal map & smooth blocks for servos, LEDs, and tones',
         f3Title: 'Image & Teachable Machine', f3Desc: 'Train instant 0 KB local object classes in the browser OR paste any standard 224×224 Teachable Machine model.',
         f3a: 'Supports 2–12 classes plus explicit unsure (0) handling', f3b: 'Confidence threshold & N-frame stability blocks', f3c: 'Works in both MakeCode simulator and real USB V2',
+        plan1: "Open palm → play high C and show a heart",
+        lesson: "40-minute lesson plan",
+        plan1link: "Open lab (Korean) ↗",
+        plan1s0: "5 min · Match five gestures to notes.",
+        plan1s1: "15 min · Try the hand pads and change one note in the blocks.",
+        plan1s2: "15 min · Play a three-note phrase. Swap players and compare.",
+        plan1s3: "5 min · Explain how to prevent accidental repeats.",
+        plan2: "Clap detected → invert lamp state",
+        plan2link: "Open lab (Korean) ↗",
+        plan2s0: "5 min · Predict which noises might trigger the lamp.",
+        plan2s1: "15 min · Choose the clap switch and measure two quiet seconds, or use the pad.",
+        plan2s2: "15 min · Test five claps and five other sounds. Adjust the threshold.",
+        plan2s3: "5 min · Compare false triggers before and after.",
+        plan3: "Every frame → clear LEDs → plot index column and row",
+        plan3link: "Open lab (Korean) ↗",
+        plan3s0: "5 min · Find the four corners of the LED grid.",
+        plan3s1: "15 min · Choose the laser theme. Move the tip with arrow keys or a camera.",
+        plan3s2: "15 min · Draw a diagonal. Try the theremin and vary the pinch.",
+        plan3s3: "5 min · Describe how a coordinate becomes a note or dot.",
+        plan4: "A/B → record light as class 1/2; classify → if anomaly(40), show alert",
+        plan4link: "Open MakeCode ↗",
+        plan4s0: "5 min · Predict normal light levels at two desks.",
+        plan4s1: "15 min · Install the extension below. Record five light examples per class with A and B.",
+        plan4s2: "15 min · Classify new readings. Change the anomaly limit and retest.",
+        plan4s3: "5 min · Identify a reading that fooled the guard.",
+        plan5: "Image class 1 and score ≥ 80 → show a tick",
+        plan5link: "Open lab (Korean) ↗",
+        plan5s0: "5 min · Pick two objects with different colors.",
+        plan5s1: "15 min · Collect three local examples per object and apply training.",
+        plan5s2: "15 min · Change the background. Test unseen photos at two thresholds.",
+        plan5s3: "5 min · Save a backup and explain one mistake.",
         recTitle: '5 Ready-to-Teach Classroom Project Recipes',
-        recSub: 'Each recipe fits a 40-minute lesson — no installation required, works on student Chromebooks with virtual board or real micro:bit V2.',
+        recSub: '40 minutes in pairs: predict, build, test, explain. MakeCode and external models need internet. Check school USB permissions before using a V2.',
         r1Title: '1. Air Piano (5 Gestures → 5 Notes)', r1Desc: 'Play Do–Mi–Sol–High Do–High Mi in mid-air using 21-point hand tracking, then customize notes & LED icons.',
         r2Title: '2. Clap Smart Nightlight', r2Desc: 'Calibrate classroom background noise in 2 seconds and toggle an LED lamp with a single clap — zero downloads.',
         r3Title: '3. Index Finger Laser & Theremin', r3Desc: 'Plot the fingertip directly onto the 5×5 LED grid or map thumb–index spread (0–100) to musical pitch with smoothValue.',
         r4Title: '4. On-Board Anomaly Guard', r4Desc: 'Teach normal desk light & dark states with A/B buttons directly on micro:bit — trigger an alert when an unusual reading appears.',
-        r5Title: '5. 10-Second Classroom Object Sorter (0 KB Local or Teachable Machine)', r5Desc: 'Train 2–6 classroom objects directly inside the browser with 0 KB uploads, or paste any Teachable Machine model URL. Save & resume progress with one .beat-ai.json file.',
+        r5Title: '5. Classroom Object Sorter (0 KB Local or Teachable Machine)', r5Desc: 'Train 2–6 classroom objects directly inside the browser with 0 KB uploads, or link a compatible Teachable Machine image model. Save local examples in .beat-ai.json; after import, apply training again.',
         instTitle: 'Install in Official MakeCode in 3 Steps', instSub: 'Works on makecode.microbit.org with any micro:bit V2.',
         step1: 'Open makecode.microbit.org → create a new project → click Extensions.',
         step2: 'Copy and paste the GitHub repository URL below into the search box and press Enter.',
@@ -352,13 +400,44 @@
         f4a: '느린 학교 와이파이·오프라인에서도 즉시 실행', f4b: '기본 3종 소리 + 18차원 주파수 지문 직접 학습', f4c: '서보·LED·음높이용 범위 변환 및 떨림 방지 블록 포함',
         f3Title: '이미지 · 티처블 머신 AI', f3Desc: '브라우저 내장 0KB 즉시 물건 학습과 표준 224×224 티처블 머신 이미지 모델 연결을 모두 지원합니다.',
         f3a: '2~12개 분류 및 헷갈림(0번) 명시적 처리', f3b: '최고 점수 기준 이상 조건 · N번 연속 확인 블록', f3c: 'MakeCode 가상 보드와 실물 USB V2 모두 지원',
+        plan1: "손바닥을 펴면 → 높은 도 연주 + 하트 표시",
+        lesson: "40분 수업 순서",
+        plan1link: "학생 실험실 열기 ↗",
+        plan1s0: "5분 · 손 모양 다섯 가지와 음을 짝지어요.",
+        plan1s1: "15분 · 손동작 연습 버튼을 시험하고 블록에서 음 하나를 바꿔요.",
+        plan1s2: "15분 · 세 음짜리 가락을 연주하고 짝과 역할을 바꿔요.",
+        plan1s3: "5분 · 같은 음이 반복되지 않게 하는 방법을 설명해요.",
+        plan2: "박수 감지 → 켜짐과 꺼짐 뒤집기",
+        plan2link: "학생 실험실 열기 ↗",
+        plan2s0: "5분 · 박수로 잘못 인식할 소리를 예상해요.",
+        plan2s1: "15분 · 박수 스위치를 고르고 2초간 주변 소음을 재요. 마이크가 없으면 연습 버튼을 써요.",
+        plan2s2: "15분 · 박수와 다른 소리를 다섯 번씩 내고 기준값을 조절해요.",
+        plan2s3: "5분 · 조절 전후에 잘못 켜진 횟수를 비교해요.",
+        plan3: "매 프레임 → 화면 지우기 → 검지 열·행에 점 찍기",
+        plan3link: "학생 실험실 열기 ↗",
+        plan3s0: "5분 · LED 격자의 네 모서리 좌표를 찾아요.",
+        plan3s1: "15분 · 검지 레이저를 고르고 방향키나 카메라로 점을 옮겨요.",
+        plan3s2: "15분 · 대각선을 그린 뒤 테레민으로 바꿔 손가락 간격을 조절해요.",
+        plan3s3: "5분 · 좌표와 간격이 어떻게 점과 소리가 되는지 설명해요.",
+        plan4: "A/B → 밝기를 1·2번으로 수집 → 분류 후 이상치(40)이면 경고",
+        plan4link: "MakeCode 열기 ↗",
+        plan4s0: "5분 · 두 책상의 평소 밝기를 예상해요.",
+        plan4s1: "15분 · 아래 안내로 확장을 추가하고 A/B 버튼으로 밝기를 분류마다 다섯 번 기록해요.",
+        plan4s2: "15분 · 새 밝기를 분류하고 이상치 기준을 바꿔 다시 시험해요.",
+        plan4s3: "5분 · 경보가 잘못 울린 상황을 하나씩 발표해요.",
+        plan5: "이미지 1번이고 점수 ≥ 80 → 체크 표시",
+        plan5link: "학생 실험실 열기 ↗",
+        plan5s0: "5분 · 색깔이 다른 물건 두 개를 골라요.",
+        plan5s1: "15분 · 로컬 학습에서 물건마다 세 장씩 모으고 학습을 적용해요.",
+        plan5s2: "15분 · 배경을 바꿔 새 사진을 찍고 두 기준값으로 비교해요.",
+        plan5s3: "5분 · 백업을 저장하고 틀린 이유 한 가지를 설명해요.",
         recTitle: '바로 수업에 쓰는 대표 프로젝트 레시피 5선',
-        recSub: '각 레시피는 40분 초·중등 수업에 맞춰 설계했으며, 설치 없이 학생용 크롬북에서 가상 보드·실물 V2 모두 작동합니다.',
+        recSub: '둘이서 40분 동안 예상하고, 만들고, 시험하고, 설명합니다. MakeCode와 외부 모델은 인터넷이 필요합니다. 실물 V2는 학교의 USB 허용 여부를 먼저 확인하세요.',
         r1Title: '1. 허공 피아노 (5동작 → 5음계 연주)', r1Desc: '21점 손 추적으로 도·미·솔·높은 도·높은 미를 허공에서 연주하고 나만의 음과 LED 아이콘으로 꾸밉니다.',
         r2Title: '2. 박수 스마트 야간등', r2Desc: '교실 배경 소음을 2초 만에 자동 측정한 뒤 박수 한 번으로 LED 야간등을 켜고 끕니다(다운로드 0KB).',
         r3Title: '3. 검지 레이저 & 테레민 악기', r3Desc: '검지 끝을 5×5 LED 점으로 실시간 추적하거나, 엄지–검지 벌림 거리(0~100)를 음높이로 변환해 연주합니다.',
         r4Title: '4. 보드 단독 이상치 경보기', r4Desc: '컴퓨터 없이 A/B 버튼으로 평소 밝기·어둠을 가르치고, 배운 적 없는 이상한 값이 오면 경보를 울립니다.',
-        r5Title: '5. 10초 교실 물건 분류기 (0KB 내장 학습 / 티처블 머신)', r5Desc: '연필·지우개·빈 책상 등 2~6개 물건을 업로드 없이 브라우저에서 즉시 학습하거나 티처블 머신 모델을 연결합니다. .beat-ai.json 파일로 다음 시간 이어하기까지 지원합니다.',
+        r5Title: '5. 교실 물건 분류기 (0KB 내장 학습 / 티처블 머신)', r5Desc: '연필·지우개·빈 책상 등 2~6개 물건을 업로드 없이 브라우저에서 즉시 학습하거나 티처블 머신 모델을 연결합니다. 로컬 예시는 .beat-ai.json으로 복원한 뒤 ‘바로 학습 적용’을 누르세요.',
         instTitle: '공식 MakeCode에 3단계로 설치하기', instSub: 'makecode.microbit.org에서 micro:bit V2와 함께 바로 쓸 수 있습니다.',
         step1: 'makecode.microbit.org에서 새 프로젝트를 열고 [확장(Extensions)]을 클릭합니다.',
         step2: '아래 GitHub 저장소 주소를 복사해 검색창에 붙여넣고 Enter를 누릅니다.',
